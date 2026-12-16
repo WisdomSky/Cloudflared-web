@@ -3,6 +3,7 @@ export default {
     'Enter Tunnel Connector Token:': 'Masukkan Token Tunnel Connector:',
     'A new version is available!': 'Versi terbaru telah tersedia!',
     'updateDockerImage': 'Perbarui tag docker image menjadi <strong>{version}</strong> atau klik tombol Pasang Pembaruan di bawah untuk menggunakan versi terbaru.',
+    'appUpdateAvailable': 'Pembaruan aplikasi baru tersedia yang mungkin berisi perbaikan bug dan pembaruan UI. Silakan perbarui image cloudflared-web Anda ke v{version} untuk menerapkan perubahan terbaru.',
     'Install Update': 'Pasang Pembaruan',
     'Downloading update...': 'Mengunduh pembaruan...',
     'Failed to update cloudflared.': 'Gagal memperbarui cloudflared.',

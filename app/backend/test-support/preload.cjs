@@ -18,6 +18,7 @@ const realRenameSync = fs.renameSync.bind(fs);
 
 const configPath = process.env.TEST_CONFIG_PATH;
 const cloudflaredDir = process.env.TEST_CLOUDFLARED_DIR;
+const DEFAULT_APP_VERSION_URL = 'https://raw.githubusercontent.com/WisdomSky/Cloudflared-web/main/app-version.json';
 
 function mapPath(p) {
     if (typeof p !== 'string') {
@@ -190,6 +191,45 @@ async function handleDownloadRequest(url) {
     };
 }
 
+function handleAppVersionRequest() {
+    const mode = process.env.TEST_APP_VERSION_MODE || 'ok';
+
+    if (mode === 'network') {
+        throw new Error('simulated app version network failure');
+    }
+    if (mode === 'http500') {
+        return jsonResponse(500, { message: 'simulated app version failure' });
+    }
+    if (mode === 'invalidjson') {
+        return {
+            ok: true,
+            status: 200,
+            headers: new Map(),
+            json: async () => {
+                throw new SyntaxError('Unexpected token in JSON');
+            },
+            text: async () => '{not valid json'
+        };
+    }
+    if (mode === 'invalidversion') {
+        return jsonResponse(200, { version: 'not-a-valid-version' });
+    }
+    if (mode === 'empty') {
+        return jsonResponse(200, {});
+    }
+
+    if (process.env.TEST_APP_VERSION_JSON) {
+        return jsonResponse(200, JSON.parse(process.env.TEST_APP_VERSION_JSON));
+    }
+
+    return jsonResponse(200, { version: process.env.TEST_APP_VERSION || '1.0.0' });
+}
+
+const appVersionUrls = [
+    DEFAULT_APP_VERSION_URL,
+    process.env.APP_VERSION_URL
+].filter(Boolean);
+
 const downloadPrefixes = [
     'https://github.com/cloudflare/cloudflared/releases/download/',
     process.env.CLOUDFLARED_BASE_URL,
@@ -207,6 +247,12 @@ globalThis.fetch = async function (input, init) {
 
     if (downloadPrefixes.some((prefix) => url.startsWith(prefix))) {
         const response = await handleDownloadRequest(url);
+        logFetch({ url, method, event: 'response', status: response.status });
+        return response;
+    }
+
+    if (appVersionUrls.includes(url)) {
+        const response = await handleAppVersionRequest();
         logFetch({ url, method, event: 'response', status: response.status });
         return response;
     }

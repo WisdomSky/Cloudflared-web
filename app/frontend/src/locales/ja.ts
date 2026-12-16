@@ -3,6 +3,7 @@ export default {
     'Enter Tunnel Connector Token:': 'トンネルコネクタートークンを入力してください:',
     'A new version is available!': '新しいバージョンが利用可能です！',
     'updateDockerImage': 'Dockerイメージタグを<strong>{version}</strong>に更新するか、下の「更新をインストール」ボタンをクリックして最新バージョンを使用してください。',
+    'appUpdateAvailable': 'バグ修正やUIの更新を含む新しいアプリのアップデートが利用可能です。最新の変更を適用するには、cloudflared-webイメージをv{version}に更新してください。',
     'Install Update': '更新をインストール',
     'Downloading update...': '更新をダウンロード中...',
     'Failed to update cloudflared.': 'cloudflaredの更新に失敗しました。',

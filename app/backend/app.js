@@ -21,6 +21,8 @@ const cloudflaredconfigpath = `${cloudflaredconfigdir}/config.yml`;
 const viewpath = path.normalize(__dirname + '/../frontend/dist');
 
 const VERSION_PATTERN = /^[0-9]+\.[0-9]+\.[0-9]+$/;
+const APP_VERSION = "1.0.0";
+const DEFAULT_APP_VERSION_URL = 'https://raw.githubusercontent.com/WisdomSky/Cloudflared-web/main/app-version.json';
 const DEFAULT_CLOUDFLARED_BASE_URL = 'https://github.com/cloudflare/cloudflared/releases/download';
 const RELEASE_ASSETS_BY_DEBIAN_ARCH = {
   amd64: 'cloudflared-linux-amd64',
@@ -82,6 +84,28 @@ app.get('/version', (req, res) => {
 app.get('/new-version', async (req, res) => {
   const current_version = getInstalledVersion();
   const latest_version = (await fetchLatestVersion()) || current_version;
+
+  res.status(200).set('Content-Type', 'application/json').send({
+    current_version,
+    latest_version,
+    update: current_version !== latest_version
+  });
+})
+
+app.get('/app-version', async (req, res) => {
+  const current_version = APP_VERSION;
+  const latest_version = (await fetchLatestAppVersion()) || current_version;
+
+  res.status(200).set('Content-Type', 'application/json').send({
+    current_version,
+    latest_version,
+    update: current_version !== latest_version
+  });
+})
+
+app.get('/new-app-version', async (req, res) => {
+  const current_version = APP_VERSION;
+  const latest_version = (await fetchLatestAppVersion()) || current_version;
 
   res.status(200).set('Content-Type', 'application/json').send({
     current_version,
@@ -407,6 +431,37 @@ async function fetchLatestVersion() {
       return null;
     }
     return candidate;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function fetchLatestAppVersion() {
+  try {
+    const resp = await fetch(process.env.APP_VERSION_URL || DEFAULT_APP_VERSION_URL);
+
+    if (!resp.ok) {
+      throw new Error(`App version endpoint responded with status ${resp.status}`);
+    }
+
+    const payload = await resp.json();
+
+    let candidate;
+    if (typeof payload === 'string') {
+      candidate = payload;
+    } else if (payload && typeof payload === 'object') {
+      candidate = typeof payload.version === 'string' ? payload.version : payload.app_version;
+    }
+
+    if (typeof candidate !== 'string') {
+      return null;
+    }
+
+    const trimmedCandidate = candidate.trim();
+    if (!isValidVersion(trimmedCandidate)) {
+      return null;
+    }
+    return trimmedCandidate;
   } catch (e) {
     return null;
   }
