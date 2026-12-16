@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': '一个简单的用户界面来运行 Cloudflare Tunnel',
     'Enter Tunnel Connector Token:': '输入 Tunnel 连接器令牌：',
     'A new version is available!': '有新版本可用！',
-    'updateDockerImage': '将 Docker 镜像标签更新为 <strong>{version}</strong> 以使用最新版本。',
+    'updateDockerImage': '将 Docker 镜像标签更新为 <strong>{version}</strong>，或点击下方的“安装更新”按钮以使用最新版本。',
+    'Install Update': '安装更新',
+    'Downloading update...': '正在下载更新...',
+    'Failed to update cloudflared.': '更新 cloudflared 失败。',
     'Save': '保存',
     'Cloudflared is currently running': 'Cloudflared 当前正在运行',
     'Cloudflared is not running': 'Cloudflared 未在运行',
@@ -24,5 +27,8 @@ export default {
     'New Tunnel': '新建隧道',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': '通过在 Github 上赞助我们来帮助和支持这个项目',
-    'All sponsors will be listed and featured here in the future.': '所有赞助商将在未来在此列出和特别介绍。'
+    'All sponsors will be listed and featured here in the future.': '所有赞助商将在未来在此列出和特别介绍。',
+    'Failed to start Cloudflared': '启动 Cloudflared 失败',
+    'Cloudflared failed to start with the following error:': 'Cloudflared 启动失败，错误如下：',
+    'Close': '关闭'
 }

@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': 'Antarmuka pengguna yang mudah digunakan untuk menjalankan Cloudflare Tunnel',
     'Enter Tunnel Connector Token:': 'Masukkan Token Tunnel Connector:',
     'A new version is available!': 'Versi terbaru telah tersedia!',
-    'updateDockerImage': 'Perbarui tag docker image menjadi <strong>{version}</strong> untuk menggunakan versi terbaru.',
+    'updateDockerImage': 'Perbarui tag docker image menjadi <strong>{version}</strong> atau klik tombol Pasang Pembaruan di bawah untuk menggunakan versi terbaru.',
+    'Install Update': 'Pasang Pembaruan',
+    'Downloading update...': 'Mengunduh pembaruan...',
+    'Failed to update cloudflared.': 'Gagal memperbarui cloudflared.',
     'Save': 'Simpan',
     'Cloudflared is currently running': 'Cloudflared saat ini sedang berjalan.',
     'Cloudflared is not running': 'Cloudflared tidak sedang berjalan.',
@@ -24,6 +27,9 @@ export default {
     'New Tunnel': 'Tunnel Baru',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'Dukung proyek ini dengan menjadi pendukung kami di',
-    'All sponsors will be listed and featured here in the future.': 'Semua pendukung akan disebutkan dan ditampilkan di sini di kemudian hari..'
+    'All sponsors will be listed and featured here in the future.': 'Semua pendukung akan disebutkan dan ditampilkan di sini di kemudian hari..',
+    'Failed to start Cloudflared': 'Gagal memulai Cloudflared',
+    'Cloudflared failed to start with the following error:': 'Cloudflared gagal dimulai dengan kesalahan berikut:',
+    'Close': 'Tutup'
 
 }

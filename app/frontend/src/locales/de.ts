@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': 'Eine einfache Benutzeroberfläche zum Ausführen von Cloudflare Tunnel',
     'Enter Tunnel Connector Token:': 'Tunnel-Connector-Token eingeben:',
     'A new version is available!': 'Eine neue Version ist verfügbar!',
-    'updateDockerImage': 'Aktualisieren Sie den Docker-Image-Tag auf <strong>{version}</strong>, um die neueste Version zu verwenden.',
+    'updateDockerImage': 'Aktualisieren Sie den Docker-Image-Tag auf <strong>{version}</strong> oder klicken Sie unten auf die Schaltfläche „Update installieren“, um die neueste Version zu verwenden.',
+    'Install Update': 'Update installieren',
+    'Downloading update...': 'Update wird heruntergeladen...',
+    'Failed to update cloudflared.': 'cloudflared konnte nicht aktualisiert werden.',
     'Save': 'Speichern',
     'Cloudflared is currently running': 'Cloudflared läuft derzeit',
     'Cloudflared is not running': 'Cloudflared wird nicht ausgeführt',
@@ -24,5 +27,8 @@ export default {
     'New Tunnel': 'Neuer Tunnel',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'Helfen und unterstützen Sie dieses Projekt, indem Sie uns sponsern auf',
-    'All sponsors will be listed and featured here in the future.': 'Alle Sponsoren werden hier in Zukunft aufgelistet und vorgestellt.'
+    'All sponsors will be listed and featured here in the future.': 'Alle Sponsoren werden hier in Zukunft aufgelistet und vorgestellt.',
+    'Failed to start Cloudflared': 'Cloudflared konnte nicht gestartet werden',
+    'Cloudflared failed to start with the following error:': 'Cloudflared konnte mit folgendem Fehler nicht gestartet werden:',
+    'Close': 'Schließen'
 }

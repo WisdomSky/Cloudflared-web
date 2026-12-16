@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': 'Cloudflare Tunnelを実行するシンプルなUI',
     'Enter Tunnel Connector Token:': 'トンネルコネクタートークンを入力してください:',
     'A new version is available!': '新しいバージョンが利用可能です！',
-    'updateDockerImage': '最新バージョンを使用するには、Dockerイメージタグを<strong>{version}</strong>に更新してください。',
+    'updateDockerImage': 'Dockerイメージタグを<strong>{version}</strong>に更新するか、下の「更新をインストール」ボタンをクリックして最新バージョンを使用してください。',
+    'Install Update': '更新をインストール',
+    'Downloading update...': '更新をダウンロード中...',
+    'Failed to update cloudflared.': 'cloudflaredの更新に失敗しました。',
     'Save': '保存',
     'Cloudflared is currently running': 'Cloudflaredは現在実行中です',
     'Cloudflared is not running': 'Cloudflaredは実行されていません',
@@ -24,5 +27,8 @@ export default {
     'New Tunnel': '新しいトンネル',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'このプロジェクトを支援してください',
-    'All sponsors will be listed and featured here in the future.': '将来的にはすべてのスポンサーがここに掲載され、紹介されます。'
+    'All sponsors will be listed and featured here in the future.': '将来的にはすべてのスポンサーがここに掲載され、紹介されます。',
+    'Failed to start Cloudflared': 'Cloudflared の起動に失敗しました',
+    'Cloudflared failed to start with the following error:': 'Cloudflared は次のエラーで起動に失敗しました:',
+    'Close': '閉じる'
 }
