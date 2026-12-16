@@ -1,5 +1,8 @@
 <template>
-  <div class="cf-container h-[100vh] w-100 flex items-center justify-center">
+  <div class="cf-container h-[100vh] w-100 flex items-center justify-center" :class="{ 'has-app-update-banner': appUpdateInfo.update }">
+    <div v-if="appUpdateInfo.update" class="app-update-banner" role="alert">
+      {{ $t('appUpdateAvailable', { version: appUpdateInfo.latest_version }) }}
+    </div>
     <form id="cf-form" method="post" @submit.prevent class="w-full max-w-[650px] mx-auto px-4 min-w-[320px]">
       <Card class="w-full">
         <CardHeader>
@@ -126,8 +129,10 @@
           </a>
         </div>
         <Separator class="my-2" />
-        <div class="flex justify-center mb-2" style="color: #777; font-size: 0.6em" v-if="version.trim().length">
-          <code>{{ version }}</code>
+        <div class="flex justify-center mb-2" style="color: #777; font-size: 0.6em" v-if="version.trim().length || appUpdateInfo.current_version.trim().length">
+          <code v-if="appUpdateInfo.current_version.trim().length && version.trim().length">app version v{{ appUpdateInfo.current_version }}. {{ version }}</code>
+          <code v-else-if="appUpdateInfo.current_version.trim().length">app version v{{ appUpdateInfo.current_version }}</code>
+          <code v-else>{{ version }}</code>
         </div>
       </Card>
       <div class="mt-10 text-center">{{ $t('Help and support this project by sponsoring us on') }} <a href="https://github.com/sponsors/WisdomSky" target="_blank" class="text-yellow-400 font-bold underline">Github</a>. 💖</div>
@@ -230,6 +235,16 @@
   const version = ref<string>('');
 
   const updateInfo = reactive<{
+    current_version: string,
+    latest_version: string,
+    update: boolean
+  }>({
+    current_version: '',
+    latest_version: '',
+    update: false
+  });
+
+  const appUpdateInfo = reactive<{
     current_version: string,
     latest_version: string,
     update: boolean
@@ -498,6 +513,12 @@
     updateInfo.latest_version = info.latest_version;
     updateInfo.update = info.update;
 
+    const appInfo = await (await fetch(endpoint + '/app-version')).json();
+
+    appUpdateInfo.current_version = appInfo.current_version;
+    appUpdateInfo.latest_version = appInfo.latest_version;
+    appUpdateInfo.update = appInfo.update;
+
   }
 
 </script>
@@ -523,6 +544,43 @@
 }
 
 .cf-container {
+
+  &.has-app-update-banner {
+    padding-top: 3.2rem;
+
+    .locale {
+      top: 3.5rem;
+    }
+  }
+
+  .app-update-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: #b08a2e;
+    color: #1b1b1b;
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  @media (max-width: 540px) {
+    &.has-app-update-banner {
+      padding-top: 4.2rem;
+
+      .locale {
+        top: 4.5rem;
+      }
+    }
+
+    .app-update-banner {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
 
   a.create-btn {
     background-color: #c98816;

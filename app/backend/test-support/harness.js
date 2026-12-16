@@ -320,6 +320,8 @@ async function startTestServer(options = {}) {
         TEST_DOWNLOAD_MODE: options.downloadMode || 'ok',
         TEST_DOWNLOAD_FILE: workspace.downloadFile,
         TEST_DOWNLOAD_GATE: workspace.gateFile,
+        TEST_APP_VERSION_MODE: options.appVersionMode || 'ok',
+        TEST_APP_VERSION: options.appVersion !== undefined ? String(options.appVersion) : '1.0.0',
         TEST_FAIL_RENAME: options.failRename ? '1' : '0'
     };
 
@@ -329,12 +331,24 @@ async function startTestServer(options = {}) {
         env.CLOUDFLARED_BASE_URL = downloadBaseUrl;
     }
 
+    if (options.appVersionUrl === null || options.appVersionUrl === undefined) {
+        delete env.APP_VERSION_URL;
+    } else {
+        env.APP_VERSION_URL = options.appVersionUrl;
+    }
+
     if (options.startTimeoutMs !== undefined) {
         env.CLOUDFLARED_START_TIMEOUT_MS = String(options.startTimeoutMs);
     }
 
     if (options.hubTags) {
         env.TEST_HUB_TAGS = JSON.stringify(options.hubTags);
+    }
+
+    if (options.appVersionJson !== undefined) {
+        env.TEST_APP_VERSION_JSON = typeof options.appVersionJson === 'string'
+            ? options.appVersionJson
+            : JSON.stringify(options.appVersionJson);
     }
 
     if (options.env) {
