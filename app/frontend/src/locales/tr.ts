@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': 'Cloudflare Tunnel için basit bir web arayüz',
     'Enter Tunnel Connector Token:': 'Tunnel tokeninizi girin:',
     'A new version is available!': 'Yeni bir sürüm mevcut!',
-    'updateDockerImage': 'En son sürümü kullanmak için docker image etiketini <strong>{version}</strong> olarak değiştirin.',
+    'updateDockerImage': 'En son sürümü kullanmak için docker image etiketini <strong>{version}</strong> olarak değiştirin veya aşağıdaki Güncellemeyi Yükle düğmesine tıklayın.',
+    'Install Update': 'Güncellemeyi Yükle',
+    'Downloading update...': 'Güncelleme indiriliyor...',
+    'Failed to update cloudflared.': 'cloudflared güncellenemedi.',
     'Save': 'Kaydet',
     'Cloudflared is currently running': 'Cloudflared şu anda çalışıyor',
     'Cloudflared is not running': 'Cloudflared çalışmıyor',
@@ -24,5 +27,8 @@ export default {
     'New Tunnel': 'Yeni Tünel',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'Bize sponsor olarak bu projeye yardım edin ve destekleyin',
-    'All sponsors will be listed and featured here in the future.': 'Tüm sponsorlar gelecekte burada listelenecek ve öne çıkarılacaktır.'
+    'All sponsors will be listed and featured here in the future.': 'Tüm sponsorlar gelecekte burada listelenecek ve öne çıkarılacaktır.',
+    'Failed to start Cloudflared': 'Cloudflared başlatılamadı',
+    'Cloudflared failed to start with the following error:': 'Cloudflared şu hatayla başlatılamadı:',
+    'Close': 'Kapat'
 }

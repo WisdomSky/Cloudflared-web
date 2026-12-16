@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': 'Лесен интерфейс за управление на Cloudflare Tunnel',
     'Enter Tunnel Connector Token:': 'Въведете токен за свързване (Connector Token):',
     'A new version is available!': 'Налична е нова версия!',
-    'updateDockerImage': 'Обновете Docker image тага на <strong>{version}</strong>, за да използвате най-новата версия.',
+    'updateDockerImage': 'Обновете Docker image тага на <strong>{version}</strong> или натиснете бутона „Инсталиране на актуализация“ по-долу, за да използвате най-новата версия.',
+    'Install Update': 'Инсталиране на актуализация',
+    'Downloading update...': 'Изтегляне на актуализация...',
+    'Failed to update cloudflared.': 'Неуспешно актуализиране на cloudflared.',
     'Save': 'Запази',
     'Cloudflared is currently running': 'Cloudflared работи в момента',
     'Cloudflared is not running': 'Cloudflared не работи',
@@ -24,5 +27,8 @@ export default {
     'New Tunnel': 'Нов тунел',
     'Github': 'GitHub',
     'Help and support this project by sponsoring us on': 'Подкрепете проекта, като ни спонсорирате в',
-    'All sponsors will be listed and featured here in the future.': 'Всички спонсори ще бъдат показани и отличени тук в бъдеще.'
+    'All sponsors will be listed and featured here in the future.': 'Всички спонсори ще бъдат показани и отличени тук в бъдеще.',
+    'Failed to start Cloudflared': 'Неуспешно стартиране на Cloudflared',
+    'Cloudflared failed to start with the following error:': 'Cloudflared не успя да стартира със следната грешка:',
+    'Close': 'Затвори'
 }

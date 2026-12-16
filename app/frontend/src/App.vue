@@ -23,10 +23,19 @@
         </CardHeader>
         <CardContent>
 
-          <Alert v-if="updateInfo.update" variant="default" class="mb-4" style="background-color: #fff; color: #777; border-color: #aa0">
+          <Alert v-if="updateInfo.update || updating" variant="default" class="mb-4" style="background-color: #fff; color: #777; border-color: #aa0">
             <AlertTitle>💡 {{ $t('A new version is available!') }}</AlertTitle>
             <AlertDescription class="ml-2 mt-2" v-html="$t('updateDockerImage', { version: updateInfo.latest_version })">
             </AlertDescription>
+            <div class="ml-2 mt-3">
+              <button type="button" class="update-btn" :disabled="updating" @click.prevent="installUpdate">
+                <svg v-if="updating" class="spinner animate-spin" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25" />
+                  <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+                {{ updating ? $t('Downloading update...') : $t('Install Update') }}
+              </button>
+            </div>
           </Alert>
 
           <form id="cf-form" method="post" @submit.prevent>
@@ -59,7 +68,7 @@
                   </div>
                   <div>
                     <Button v-if="changed || token.trim().length == 0" @click.prevent="save" class="start-btn">{{ $t('Save') }}</Button>
-                    <Button v-else-if="token.trim().length && !empty" @click.prevent="start" class="start-btn" :class="{running: config.start}" :title="config.start ? $t('Cloudflared is currently running') : $t('Cloudflared is not running')">
+                    <Button v-else-if="token.trim().length && !empty" @click.prevent="start" class="start-btn" :class="{running: config.start}" :disabled="starting" :title="config.start ? $t('Cloudflared is currently running') : $t('Cloudflared is not running')">
                       {{ config.start ? $t('Stop') : $t('Start') }}
                     </Button>
                   </div>
@@ -125,6 +134,21 @@
       <div class="text-center text-xs text-gray-600">{{ $t('All sponsors will be listed and featured here in the future.') }}</div>
     </form>
 
+    <Dialog :open="errorDialog.open" @update:open="onErrorDialogOpenChange">
+      <DialogContent class="sm:max-w-[520px]">
+        <DialogHeader>
+          <DialogTitle>{{ $t('Failed to start Cloudflared') }}</DialogTitle>
+          <DialogDescription>{{ $t('Cloudflared failed to start with the following error:') }}</DialogDescription>
+        </DialogHeader>
+        <pre class="start-error-message">{{ errorDialog.message }}</pre>
+        <DialogFooter>
+          <DialogClose as-child>
+            <Button type="button">{{ $t('Close') }}</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+
     <Toaster class="pointer-events-auto" />
     <div class="locale">
       <Select style="border: 0" v-model="locale">
@@ -152,7 +176,7 @@
 
 <script setup lang="ts">
 
-  import {ref, reactive, onBeforeMount, watch} from 'vue'
+  import {ref, reactive, onBeforeMount, onBeforeUnmount, watch} from 'vue'
   import Button from "@/components/ui/button/Button.vue";
   import { useColorMode } from '@vueuse/core'
   import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
@@ -164,7 +188,7 @@
   import {Label} from "radix-vue";
   import { Toaster } from '@/components/ui/sonner'
   import $i18n from './i18n.ts'
-  // import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+  import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogClose } from '@/components/ui/dialog'
   // import {PrismEditor} from "vue-prism-editor";
   // import 'vue-prism-editor/dist/prismeditor.min.css'; // import the styles somewhere
   // import { highlight, languages } from 'prismjs';
@@ -219,29 +243,69 @@
 
   const empty = ref<boolean>(true);
 
+  const updating = ref<boolean>(false);
+
+  const UPDATE_STATUS_POLL_INTERVAL_MS = 1000;
+  let updateStatusTimer: ReturnType<typeof setTimeout> | null = null;
+  let updateStatusPolling = false;
+  let updateReloading = false;
+
+  const starting = ref<boolean>(false);
+
+  const errorDialog = reactive<{ open: boolean, message: string }>({ open: false, message: '' });
+
+  function onErrorDialogOpenChange(open: boolean) {
+    errorDialog.open = open;
+  }
+
   onBeforeMount(async () => await init());
+
+  onBeforeUnmount(() => {
+    stopUpdateStatusPolling();
+  });
 
 
   async function start() {
-
-    config.start = !config.start;
-    const res = await fetch(endpoint + '/start', {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        start: config.start
-      })
-    })
-
-
-    if (res.status === 200) {
-
-    } else {
-      alert('Failed to Start!');
+    if (starting.value) {
+      return;
     }
 
+    const targetStart = !config.start;
+    starting.value = true;
+
+    try {
+      const res = await fetch(endpoint + '/start', {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          start: targetStart
+        })
+      });
+
+      const message = (await res.text()).trim();
+
+      if (!res.ok) {
+        if (targetStart) {
+          config.start = false;
+        }
+        errorDialog.message = message || $i18n.global.t('Failed to start Cloudflared');
+        errorDialog.open = true;
+        return;
+      }
+
+      config.start = targetStart;
+    } catch (e) {
+      if (targetStart) {
+        config.start = false;
+      }
+      const message = e instanceof Error ? e.message.trim() : String(e).trim();
+      errorDialog.message = message || $i18n.global.t('Failed to start Cloudflared');
+      errorDialog.open = true;
+    } finally {
+      starting.value = false;
+    }
   }
 
   async function save() {
@@ -264,6 +328,129 @@
 
   }
 
+  function showUpdateFailure(message: string) {
+    const trimmed = message.trim();
+    const prefix = $i18n.global.t('Failed to update cloudflared.');
+    if (!trimmed) {
+      alert(prefix);
+      return;
+    }
+    if (trimmed.startsWith('Failed to update cloudflared') || trimmed.startsWith(prefix)) {
+      alert(trimmed);
+      return;
+    }
+    alert(prefix + ' ' + trimmed);
+  }
+
+  function stopUpdateStatusPolling() {
+    updateStatusPolling = false;
+    if (updateStatusTimer !== null) {
+      clearTimeout(updateStatusTimer);
+      updateStatusTimer = null;
+    }
+  }
+
+  function finishUpdateFromStatus(errorMessage: unknown) {
+    stopUpdateStatusPolling();
+    const message = typeof errorMessage === 'string' ? errorMessage.trim() : '';
+    if (message.length > 0) {
+      updating.value = false;
+      showUpdateFailure(message);
+      return;
+    }
+    // Keep the button disabled until the page reloads.
+    if (!updateReloading) {
+      updateReloading = true;
+      window.location.reload();
+    }
+  }
+
+  function startUpdateStatusPolling() {
+    if (updateStatusPolling) {
+      return;
+    }
+    updateStatusPolling = true;
+
+    const poll = async () => {
+      if (!updateStatusPolling) {
+        return;
+      }
+      try {
+        const res = await fetch(endpoint + '/update/status');
+        if (res.ok) {
+          const status = await res.json();
+          if (status && status.updating === true) {
+            updating.value = true;
+          } else {
+            finishUpdateFromStatus(status ? status.error : null);
+            return;
+          }
+        } else if (res.status === 404) {
+          stopUpdateStatusPolling();
+          return;
+        }
+      } catch (e) {
+        // Ignore transient polling errors and keep checking.
+      }
+
+      if (updateStatusPolling) {
+        updateStatusTimer = setTimeout(poll, UPDATE_STATUS_POLL_INTERVAL_MS);
+      }
+    };
+
+    updateStatusTimer = setTimeout(poll, UPDATE_STATUS_POLL_INTERVAL_MS);
+  }
+
+  async function syncUpdateStatus() {
+    try {
+      const res = await fetch(endpoint + '/update/status');
+      if (!res.ok) {
+        return;
+      }
+      const status = await res.json();
+      if (status && status.updating === true) {
+        updating.value = true;
+        startUpdateStatusPolling();
+      }
+    } catch (e) {
+      // If the status endpoint is unreachable, treat the update as not running.
+    }
+  }
+
+  async function installUpdate() {
+    if (updating.value) {
+      return;
+    }
+
+    updating.value = true;
+
+    try {
+      const payload: { version?: string } = {};
+      if (typeof updateInfo.latest_version === 'string' && updateInfo.latest_version.trim().length > 0) {
+        payload.version = updateInfo.latest_version.trim();
+      }
+
+      const res = await fetch(endpoint + '/update', {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        throw new Error(await res.text());
+      }
+
+      // Keep the button disabled while the page reloads.
+      window.location.reload();
+    } catch (e) {
+      updating.value = false;
+      const message = e instanceof Error ? e.message : String(e);
+      showUpdateFailure(message);
+    }
+  }
+
 
   // async function saveConfig() {
   //   const res = await fetch(endpoint + '/advanced/config/local', {
@@ -282,6 +469,8 @@
   // }
 
   async function init() {
+
+    await syncUpdateStatus();
 
     version.value = await (await fetch(endpoint + '/version')).text();
     yaml.value = await (await fetch(endpoint + '/advanced/config/local')).text();
@@ -315,6 +504,23 @@
 
 
 <style scoped lang="scss">
+
+.start-error-message {
+  margin: 0;
+  padding: 0.75rem;
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.375rem;
+}
 
 .cf-container {
 
@@ -350,8 +556,44 @@
 
     }
 
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
   }
 
+
+  button.update-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background-color: #a33;
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 1.25rem;
+    border: 0;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease-in;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+    }
+  }
 
   a:hover {
     text-decoration: underline;

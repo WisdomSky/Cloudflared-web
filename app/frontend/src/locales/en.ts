@@ -2,7 +2,10 @@ export default {
     'A simple UI to run Cloudflare Tunnel': 'A simple UI to run Cloudflare Tunnel',
     'Enter Tunnel Connector Token:': 'Enter Tunnel Connector Token:',
     'A new version is available!': 'A new version is available!',
-    'updateDockerImage': 'Update the docker image tag into <strong>{version}</strong> to use the latest version.',
+    'updateDockerImage': 'Update the docker image tag into <strong>{version}</strong> or click the Install Update button below to use the latest version.',
+    'Install Update': 'Install Update',
+    'Downloading update...': 'Downloading update...',
+    'Failed to update cloudflared.': 'Failed to update cloudflared.',
     'Save': 'Save',
     'Cloudflared is currently running': 'Cloudflared is currently running',
     'Cloudflared is not running': 'Cloudflared is not running',
@@ -24,6 +27,8 @@ export default {
     'New Tunnel': 'New Tunnel',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'Help and support this project by sponsoring us on',
-    'All sponsors will be listed and featured here in the future.': 'All sponsors will be listed and featured here in the future.'
-
+    'All sponsors will be listed and featured here in the future.': 'All sponsors will be listed and featured here in the future.',
+    'Failed to start Cloudflared': 'Failed to start Cloudflared',
+    'Cloudflared failed to start with the following error:': 'Cloudflared failed to start with the following error:',
+    'Close': 'Close'
 }
