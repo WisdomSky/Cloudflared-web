@@ -3,7 +3,7 @@ export default {
     'Enter Tunnel Connector Token:': '输入 Tunnel 连接器令牌：',
     'A new version is available!': '有新版本可用！',
     'updateDockerImage': '将 Docker 镜像标签更新为 <strong>{version}</strong>，或点击下方的“安装更新”按钮以使用最新版本。',
-    'appUpdateAvailable': '有新的应用更新可用，其中可能包含错误修复和 UI 更新。请将您的 cloudflared-web 镜像更新到 v{version} 以应用最新更改。',
+    'appUpdateAvailable': '有新的应用更新可用，其中可能包含错误修复和 UI 更新。请将您的 cloudflared-web 镜像更新到 <strong>{version}</strong> 以应用最新更改。',
     'Install Update': '安装更新',
     'Downloading update...': '正在下载更新...',
     'Failed to update cloudflared.': '更新 cloudflared 失败。',

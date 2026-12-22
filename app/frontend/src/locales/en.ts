@@ -3,7 +3,7 @@ export default {
     'Enter Tunnel Connector Token:': 'Enter Tunnel Connector Token:',
     'A new version is available!': 'A new version is available!',
     'updateDockerImage': 'Update the docker image tag into <strong>{version}</strong> or click the Install Update button below to use the latest version.',
-    'appUpdateAvailable': 'A new app update is available that may contain bug fixes and UI updates. Please update your cloudflared-web image to v{version} to apply the latest changes.',
+    'appUpdateAvailable': 'A new app update is available that may contain bug fixes and UI updates. Please update your cloudflared-web image to <strong>{version}</strong> to apply the latest changes.',
     'Install Update': 'Install Update',
     'Downloading update...': 'Downloading update...',
     'Failed to update cloudflared.': 'Failed to update cloudflared.',

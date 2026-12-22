@@ -3,7 +3,7 @@ export default {
     'Enter Tunnel Connector Token:': 'Въведете токен за свързване (Connector Token):',
     'A new version is available!': 'Налична е нова версия!',
     'updateDockerImage': 'Обновете Docker image тага на <strong>{version}</strong> или натиснете бутона „Инсталиране на актуализация“ по-долу, за да използвате най-новата версия.',
-    'appUpdateAvailable': 'Налична е нова актуализация на приложението, която може да съдържа корекции на грешки и UI подобрения. Моля, актуализирайте Docker образа на cloudflared-web до v{version}, за да приложите най-новите промени.',
+    'appUpdateAvailable': 'Налична е нова актуализация на приложението, която може да съдържа корекции на грешки и UI подобрения. Моля, актуализирайте Docker образа на cloudflared-web до <strong>{version}</strong>, за да приложите най-новите промени.',
     'Install Update': 'Инсталиране на актуализация',
     'Downloading update...': 'Изтегляне на актуализация...',
     'Failed to update cloudflared.': 'Неуспешно актуализиране на cloudflared.',
