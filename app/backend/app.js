@@ -21,7 +21,7 @@ const cloudflaredconfigpath = `${cloudflaredconfigdir}/config.yml`;
 const viewpath = path.normalize(__dirname + '/../frontend/dist');
 
 const VERSION_PATTERN = /^[0-9]+\.[0-9]+\.[0-9]+$/;
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.1.0";
 const DEFAULT_APP_VERSION_URL = 'https://raw.githubusercontent.com/WisdomSky/Cloudflared-web/main/app-version.json';
 const DEFAULT_CLOUDFLARED_BASE_URL = 'https://github.com/cloudflare/cloudflared/releases/download';
 const RELEASE_ASSETS_BY_DEBIAN_ARCH = {
