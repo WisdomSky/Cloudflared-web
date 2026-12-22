@@ -11,16 +11,28 @@
               <img src="https://raw.githubusercontent.com/rdimascio/icons/master/icons/cloudflare.svg" class="h-[25px]" alt="Cloudflare Logo">
               <span class="ml-3">Cloudflared-web</span>
             </div>
-            <HoverCard :open-delay="100" :close-delay="100">
-              <HoverCardTrigger as-child>
-                <Button as="a" href="https://dash.cloudflare.com/?to=/:account/tunnels/create" target="_blank" size="xs" variant="outline" class="create-btn rounded-full border-[#c98816] text-white hover:bg-[#c98816] hover:text-white">
-                  + {{ $t('New Tunnel') }}
-                </Button>
-              </HoverCardTrigger>
-              <HoverCardContent side="top" :side-offset="12" class="w-auto p-2" style="background-color: #fff">
-                <small>{{ $t('Create a Cloudflare Tunnel') }}</small>
-              </HoverCardContent>
-            </HoverCard>
+            <div class="flex items-center gap-2">
+              <HoverCard v-if="savedToken.length > 0 && tunnelId.length > 0 && config.start" :open-delay="100" :close-delay="100">
+                <HoverCardTrigger as-child>
+                  <Button as="a" :href="`https://dash.cloudflare.com/?to=/:account/tunnels/${tunnelId}/routes`" target="_blank" size="xs" variant="outline" class="create-btn rounded-full border-[#c98816] text-white hover:bg-[#c98816] hover:text-white">
+                    + {{ $t('Add Route') }}
+                  </Button>
+                </HoverCardTrigger>
+                <HoverCardContent side="top" :side-offset="12" class="w-auto p-2" style="background-color: #fff">
+                  <small>{{ $t('Add new route for this tunnel') }}</small>
+                </HoverCardContent>
+              </HoverCard>
+              <HoverCard v-if="savedToken.length === 0 || token.trim().length === 0" :open-delay="100" :close-delay="100">
+                <HoverCardTrigger as-child>
+                  <Button as="a" href="https://dash.cloudflare.com/?to=/:account/tunnels/create" target="_blank" size="xs" variant="outline" class="create-btn rounded-full border-[#c98816] text-white hover:bg-[#c98816] hover:text-white">
+                    + {{ $t('New Tunnel') }}
+                  </Button>
+                </HoverCardTrigger>
+                <HoverCardContent side="top" :side-offset="12" class="w-auto p-2" style="background-color: #fff">
+                  <small>{{ $t('Create a Cloudflare Tunnel') }}</small>
+                </HoverCardContent>
+              </HoverCard>
+            </div>
           </CardTitle>
           <CardDescription>{{ $t('A simple UI to run Cloudflare Tunnel') }}</CardDescription>
         </CardHeader>
@@ -226,6 +238,10 @@
 
   const token = ref<string>('');
 
+  const savedToken = ref<string>('');
+
+  const tunnelId = ref<string>('');
+
   const tipDontShowAgain = ref<boolean>(localStorage.getItem('tip_dont_show_again') === "true" || false);
 
   watch(tipDontShowAgain, () => {
@@ -323,6 +339,41 @@
     }
   }
 
+  function extractTunnelId(value: string): string {
+    try {
+      if (typeof value !== 'string') {
+        return '';
+      }
+
+      const trimmed = value.trim();
+      if (!trimmed) {
+        return '';
+      }
+
+      const normalized = trimmed
+        .replace(/-/g, '+')
+        .replace(/_/g, '/')
+        .replace(/\s+/g, '')
+        .replace(/=+$/, '');
+
+      if (!normalized || normalized.length % 4 === 1) {
+        return '';
+      }
+
+      const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+      const parsed = JSON.parse(atob(padded));
+
+      if (!parsed || typeof parsed !== 'object' || typeof parsed.t !== 'string') {
+        return '';
+      }
+
+      const id = parsed.t.trim();
+      return /^[A-Za-z0-9_-]+$/.test(id) ? id : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   async function save() {
 
     const res = await fetch(endpoint + '/token', {
@@ -339,7 +390,10 @@
       changed.value = false;
     }
 
-    empty.value = token.value.trim().length === 0;
+    const trimmedToken = token.value.trim();
+    savedToken.value = trimmedToken;
+    tunnelId.value = extractTunnelId(trimmedToken);
+    empty.value = trimmedToken.length === 0;
 
   }
 
@@ -491,9 +545,12 @@
     yaml.value = await (await fetch(endpoint + '/advanced/config/local')).text();
 
     const json = await (await fetch(endpoint + '/config')).json();
-    config.token = json.token;
-    empty.value = config.token === undefined || config.token.trim().length === 0;
-    token.value = config.token;
+    const initialToken = typeof json.token === 'string' ? json.token : '';
+    config.token = initialToken;
+    empty.value = initialToken.trim().length === 0;
+    token.value = initialToken;
+    savedToken.value = initialToken.trim();
+    tunnelId.value = extractTunnelId(savedToken.value);
 
     config.start = json.start;
 

@@ -26,6 +26,8 @@ export default {
     'ZeroTrust Dashboard': 'ZeroTrust 仪表板',
     'Create a Cloudflare Tunnel': '创建 Cloudflare Tunnel',
     'New Tunnel': '新建隧道',
+    'Add Route': '添加路由',
+    'Add new route for this tunnel': '为此隧道添加新路由',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': '通过在 Github 上赞助我们来帮助和支持这个项目',
     'All sponsors will be listed and featured here in the future.': '所有赞助商将在未来在此列出和特别介绍。',

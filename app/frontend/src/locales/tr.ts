@@ -26,6 +26,8 @@ export default {
     'ZeroTrust Dashboard': 'ZeroTrust Dashboard',
     'Create a Cloudflare Tunnel': 'Cloudflare Tunnel Oluştur',
     'New Tunnel': 'Yeni Tünel',
+    'Add Route': 'Rota Ekle',
+    'Add new route for this tunnel': 'Bu tünel için yeni rota ekle',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'Bize sponsor olarak bu projeye yardım edin ve destekleyin',
     'All sponsors will be listed and featured here in the future.': 'Tüm sponsorlar gelecekte burada listelenecek ve öne çıkarılacaktır.',

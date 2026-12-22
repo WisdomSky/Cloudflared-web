@@ -26,6 +26,8 @@ export default {
     'ZeroTrust Dashboard': 'ZeroTrustダッシュボード',
     'Create a Cloudflare Tunnel': 'Cloudflare Tunnelを作成',
     'New Tunnel': '新しいトンネル',
+    'Add Route': 'ルートを追加',
+    'Add new route for this tunnel': 'このトンネルの新しいルートを追加',
     'Github': 'Github',
     'Help and support this project by sponsoring us on': 'このプロジェクトを支援してください',
     'All sponsors will be listed and featured here in the future.': '将来的にはすべてのスポンサーがここに掲載され、紹介されます。',
