@@ -3,7 +3,7 @@ export default {
     'Enter Tunnel Connector Token:': 'Tunnel tokeninizi girin:',
     'A new version is available!': 'Yeni bir sürüm mevcut!',
     'updateDockerImage': 'En son sürümü kullanmak için docker image etiketini <strong>{version}</strong> olarak değiştirin veya aşağıdaki Güncellemeyi Yükle düğmesine tıklayın.',
-    'appUpdateAvailable': 'Hata düzeltmeleri ve arayüz güncellemeleri içerebilecek yeni bir uygulama güncellemesi mevcut. En son değişiklikleri uygulamak için cloudflared-web imajınızı v{version} sürümüne güncelleyin.',
+    'appUpdateAvailable': 'Hata düzeltmeleri ve arayüz güncellemeleri içerebilecek yeni bir uygulama güncellemesi mevcut. En son değişiklikleri uygulamak için cloudflared-web imajınızı <strong>{version}</strong> sürümüne güncelleyin.',
     'Install Update': 'Güncellemeyi Yükle',
     'Downloading update...': 'Güncelleme indiriliyor...',
     'Failed to update cloudflared.': 'cloudflared güncellenemedi.',

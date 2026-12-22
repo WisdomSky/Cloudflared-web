@@ -1,7 +1,6 @@
 <template>
   <div class="cf-container h-[100vh] w-100 flex items-center justify-center" :class="{ 'has-app-update-banner': appUpdateInfo.update }">
-    <div v-if="appUpdateInfo.update" class="app-update-banner" role="alert">
-      {{ $t('appUpdateAvailable', { version: appUpdateInfo.latest_version }) }}
+    <div v-if="appUpdateInfo.update" class="app-update-banner" role="alert" v-html="$t('appUpdateAvailable', { version: updateInfo.latest_version })">
     </div>
     <form id="cf-form" method="post" @submit.prevent class="w-full max-w-[650px] mx-auto px-4 min-w-[320px]">
       <Card class="w-full">
